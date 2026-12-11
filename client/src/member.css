@@ -1,0 +1,726 @@
+/* =========================================================
+   Member page (Meet the Club)
+   ========================================================= */
+
+/* The whole member page: windows stacked with 20px between */
+.member-page {
+  display: grid;
+  gap: 20px;
+}
+
+/* ---------- Hero: the member's folder ---------- */
+.member-folder {
+  position: relative;
+  padding-top: 30px; /* room for the tab */
+}
+
+.member-folder .folder-tab {
+  padding: 4px 22px;
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.member-folder-body {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: 32px;
+  padding: 28px;
+  border: 1px solid rgba(27, 20, 32, 0.35);
+  border-radius: 0 12px 12px 12px;
+  background: var(--folder);
+  outline: 2px dashed rgba(255, 255, 255, 0.9);
+  outline-offset: -10px;
+}
+
+/* Polaroid with a record sliding out from behind it */
+.polaroid-record {
+  position: relative;
+  margin-right: 24%;
+}
+
+.polaroid-record img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  filter: drop-shadow(0 6px 10px rgba(27, 20, 32, 0.2));
+}
+
+.polaroid-record .record {
+  position: absolute;
+  top: 12%;
+  right: -30%;
+  width: 78%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #fff 0 3%, var(--accent) 3% 24%, transparent 24%),
+    repeating-radial-gradient(circle, #2b2430 0 2px, #1d181f 2px 5px);
+}
+
+.member-intro {
+  padding: 32px 36px;
+  border: 1px solid var(--ink);
+  background: #fff;
+}
+
+.member-intro h1 {
+  font-size: clamp(2.4rem, 5.5vw, 4.4rem);
+}
+
+.member-intro h1 span {
+  display: block;
+  color: var(--accent);
+}
+
+.member-intro p:last-child {
+  margin: 1rem 0 0;
+}
+
+/* ---------- Layout under the hero ---------- */
+.member-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.member-column {
+  display: grid;
+  gap: 20px;
+}
+
+/* ---------- My profile ---------- */
+.id-switcher {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 6px 0 12px;
+  color: var(--ink);
+}
+
+.arrow-link {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--heading);
+  text-decoration: none;
+  font-size: 1.4rem;
+}
+
+.arrow-link:hover {
+  color: var(--link-hover);
+}
+
+.profile-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0 4px 6px;
+  font-size: 0.9rem;
+}
+
+.profile-list div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 6px;
+}
+
+.profile-list dt {
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-weight: 700;
+}
+
+.profile-list dd {
+  margin: 0;
+}
+
+/* ---------- More files ---------- */
+.file-links {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.file-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border: 1px solid rgba(27, 20, 32, 0.35);
+  border-radius: 10px;
+  background: var(--folder);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.file-link:hover {
+  color: var(--ink);
+  filter: brightness(1.04);
+}
+
+.file-link .avatar {
+  width: 44px;
+  height: 44px;
+  border: 2px solid #fff;
+}
+
+.file-link .no {
+  font-weight: 500;
+}
+
+/* ---------- Find me in a box ---------- */
+.find-box {
+  display: grid;
+  gap: 12px;
+}
+
+.find-box p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 760px) {
+  .member-folder-body {
+    grid-template-columns: 1fr;
+    padding: 20px;
+    gap: 20px;
+  }
+
+  .polaroid-record {
+    width: 70%;
+    margin: 0 auto;
+    transform: translateX(-12%);
+  }
+
+  .member-intro {
+    padding: 20px;
+  }
+
+  .member-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .find-box .product-img {
+    max-width: 220px;
+    margin: 0 auto;
+  }
+}
+/* =========================================================
+   Member page: my sound (iPod + playlist)
+   ========================================================= */
+
+.my-sound {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+/* ---------- iPod classic ---------- */
+.ipod {
+  padding: 16px 14px 20px;
+  border: 1px solid #cfcad3;
+  border-radius: 26px;
+  background: linear-gradient(160deg, #ffffff 0%, #eeecf0 60%, #dedbe2 100%);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 4px 12px rgba(27, 20, 32, 0.12);
+}
+
+.ipod-screen {
+  padding: 8px 10px 6px;
+  border: 2px solid #5b5560;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #eef6fb 0%, #cfe3ee 100%);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  line-height: 1.3;
+}
+
+.ipod-screen-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid #5b5560;
+  font-weight: 700;
+}
+
+.ipod-screen-top svg {
+  width: 10px;
+  height: 10px;
+}
+
+.ipod-screen p {
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis; /* long titles end in "..." */
+}
+
+.ipod-title {
+  font-weight: 700;
+}
+
+.ipod-artist {
+  opacity: 0.75;
+}
+
+.progress {
+  height: 7px;
+  margin: 8px 0 3px;
+  border: 1px solid #8e8893;
+  border-radius: 4px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--accent),
+    color-mix(in srgb, var(--accent) 45%, white)
+  );
+}
+
+.ipod-times {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.65rem;
+}
+
+/* The click wheel */
+.wheel {
+  position: relative;
+  width: 150px;
+  aspect-ratio: 1 / 1;
+  margin: 18px auto 0;
+  border: 1px solid #d3cfd6;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #fbfbfc, #ecebef);
+}
+
+.wheel-menu {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  right: 0;
+  color: #77717c;
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.05em;
+}
+
+.wheel button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #77717c;
+  cursor: pointer;
+}
+
+.wheel button:hover {
+  color: var(--ink);
+}
+
+.wheel button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.wheel .wheel-prev {
+  left: 4px;
+  top: calc(50% - 22px);
+}
+.wheel .wheel-next {
+  right: 4px;
+  top: calc(50% - 22px);
+}
+.wheel .wheel-play {
+  bottom: 4px;
+  left: calc(50% - 22px);
+}
+
+/* The round center button */
+.wheel .wheel-center {
+  top: calc(50% - 25px);
+  left: calc(50% - 25px);
+  width: 50px;
+  height: 50px;
+  border: 1px solid #d3cfd6;
+  background: linear-gradient(180deg, #ffffff, #f1f0f3);
+}
+
+/* ---------- Playlist (iTunes style) ---------- */
+.playlist {
+  border: 1px solid #cfcad3;
+  border-radius: 8px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.playlist-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-bottom: 1px solid #e3dfe6;
+  background: linear-gradient(180deg, #ffffff, #f2f0f4);
+}
+
+.mini-record {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #fff 0 8%, var(--accent) 8% 34%, transparent 34%),
+    repeating-radial-gradient(circle, #2b2430 0 2px, #1d181f 2px 4px);
+}
+
+.playlist-head .tag {
+  margin: 0;
+  font-size: 0.72rem;
+}
+
+.playlist-title {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+
+.playlist-head .muted {
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+.playlist-head .pill {
+  margin-left: auto;
+  flex: none;
+}
+
+.playlist-head .pill svg {
+  width: 14px;
+  height: 14px;
+}
+
+.table-scroll {
+  overflow-x: auto; /* the table can scroll sideways on tiny screens instead of breaking the page */
+}
+
+.tracks {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.tracks th {
+  padding: 6px 12px;
+  border-bottom: 1px solid #e3dfe6;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-align: left;
+}
+
+.tracks td {
+  padding: 0 12px;
+  border-bottom: 1px solid #f1e6ee;
+  color: var(--body);
+}
+
+/* iTunes-style stripes */
+.tracks tbody tr:nth-child(even) {
+  background: #fff4fa;
+}
+
+.tracks .col-time {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tracks .col-side {
+  width: 56px;
+  white-space: nowrap;
+}
+
+.col-side svg {
+  width: 10px;
+  height: 10px;
+  margin-right: 4px;
+  vertical-align: -1px;
+}
+
+/* The track name is a real button, so keyboards can play it too */
+.track-button {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tracks tbody tr:hover {
+  background: #ffe6f3;
+}
+
+/* The selected track gets the member's color */
+.tracks tr.is-current,
+.tracks tr.is-current:hover {
+  background: var(--accent);
+}
+
+.tracks tr.is-current td {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 900px) {
+  .my-sound {
+    grid-template-columns: 1fr;
+  }
+
+  .ipod {
+    width: 220px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .playlist-head {
+    flex-wrap: wrap;
+  }
+
+  .playlist-head .pill {
+    margin-left: 0;
+  }
+
+  .tracks .col-artist {
+    display: none; /* not enough room: the iPod screen shows the artist */
+  }
+}
+/* =========================================================
+   Member page: likes, dislikes (sticky note), traits
+   ========================================================= */
+
+.member-extras {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1.3fr);
+  gap: 20px;
+  align-items: start;
+}
+
+/* ---------- Likes ---------- */
+.likes {
+  margin: 0;
+  padding: 0 4px;
+  list-style: none;
+}
+
+.likes li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 4px;
+  border-bottom: 1px solid #f6d6e8;
+  color: var(--ink);
+}
+
+.likes li:last-child {
+  border-bottom: none;
+}
+
+.likes svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: #e8479f;
+}
+
+/* ---------- Dislikes: the sticky note ---------- */
+.sticky-note {
+  position: relative;
+  margin-top: 14px;
+  transform: rotate(-1.5deg);
+  filter: drop-shadow(0 6px 10px rgba(27, 20, 32, 0.15));
+}
+
+/* the strip of tape holding it up */
+.sticky-tape {
+  position: absolute;
+  z-index: 1;
+  top: -10px;
+  left: 50%;
+  width: 90px;
+  height: 22px;
+  background: rgba(255, 143, 217, 0.6);
+  transform: translateX(-50%) rotate(2deg);
+}
+
+/* the paper, with its bottom-right corner cut off like it's curling */
+.sticky-paper {
+  padding: 28px 22px 26px;
+  background: linear-gradient(180deg, #fff8c4, #fff1a0);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 22px),
+    calc(100% - 22px) 100%,
+    0 100%
+  );
+}
+
+.sticky-note h2 {
+  margin-bottom: 10px;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 1.15rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.sticky-note ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sticky-note li {
+  display: flex;
+  gap: 8px;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-weight: 600;
+}
+
+.sticky-note svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 5px;
+}
+
+/* ---------- Traits ---------- */
+.trait-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.trait-tags li {
+  padding: 4px 12px;
+  border: 2px solid var(--pill-pink);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fff, #ffe3f1);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+/* cycle the tag colors: pink, aqua, green */
+.trait-tags li:nth-child(3n + 2) {
+  border-color: var(--pill-blue);
+  background: linear-gradient(180deg, #fff, #def6f8);
+}
+
+.trait-tags li:nth-child(3n + 3) {
+  border-color: var(--pill-green);
+  background: linear-gradient(180deg, #fff, #f1fbd9);
+}
+
+.trait-list {
+  margin: 0;
+}
+
+.trait-list div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 2px;
+  border-top: 1px solid #d9f0f2;
+}
+
+.trait-list svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.trait-list dt {
+  white-space: nowrap;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.trait-list dd {
+  margin: 0 0 0 auto; /* pushes the value to the right */
+  font-size: 0.85rem;
+  text-align: right;
+}
+
+.icon-aqua {
+  color: #2fa6b0;
+}
+.icon-pink {
+  color: #e8479f;
+}
+.icon-green {
+  color: #6fa52b;
+}
+
+/* ---------- Narrower screens ---------- */
+@media (max-width: 1100px) {
+  .member-extras {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .member-extras > :last-child {
+    grid-column: 1 / -1; /* traits get the full width under the other two */
+  }
+}
+
+@media (max-width: 760px) {
+  .member-extras {
+    grid-template-columns: 1fr;
+  }
+}

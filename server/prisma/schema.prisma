@@ -1,0 +1,100 @@
+// Prisma schema: describes our tables. `prisma migrate dev` turns changes here
+// into SQL migration files (see prisma/migrations).
+
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  orders       Order[]
+}
+
+
+model Product {
+  id          Int         @id @default(autoincrement())
+  name        String
+  category    String 
+  priceCents  Int 
+  image       String
+  description String 
+  about       String      @default("") 
+  includes    String[] 
+  stock       Int         @default(0)
+  orderItems  OrderItem[]
+}
+
+model Member {
+  id             Int      @id @default(autoincrement())
+  number         Int      @unique 
+  slug           String   @unique 
+  name           String
+  greeting       String @default("Hello, I'm")
+  image          String 
+  folderColor    String  
+  accentColor    String 
+  intro          String
+  year           String
+  role           String
+  listeningTo    String
+  signaturePiece String 
+  major          String
+  signatureSound String
+  favArtists     String
+  likes          String[]
+  dislikes       String[]
+  traits         String[]
+  tracks         Track[]
+}
+
+model Track {
+  id       Int     @id @default(autoincrement())
+  memberId Int
+  side     String 
+  position Int
+  title    String
+  artist   String
+  duration String 
+  audioUrl String? 
+  member   Member  @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  @@unique([memberId, side])
+}
+
+model Order {
+  id              Int         @id @default(autoincrement())
+  userId          Int?
+  email           String
+  totalCents      Int
+  status          String      @default("PAID")
+  stripeSessionId String      @unique
+  createdAt       DateTime    @default(now())
+  user            User?       @relation(fields: [userId], references: [id])
+  items           OrderItem[]
+}
+
+model OrderItem {
+  id             Int     @id @default(autoincrement())
+  orderId        Int
+  productId      Int
+  quantity       Int
+  unitPriceCents Int
+  order          Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product        Product @relation(fields: [productId], references: [id])
+}
+
+model GuestbookEntry {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}

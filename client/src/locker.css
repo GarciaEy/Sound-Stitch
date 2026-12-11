@@ -1,0 +1,129 @@
+/* =========================================================
+   My Locker: sign in / join, then past orders
+   ========================================================= */
+
+.locker-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.locker-intro {
+  grid-column: 1 / -1; /* full width above the two forms */
+}
+
+.locker-intro h1 {
+  font-size: clamp(2.4rem, 6vw, 4rem);
+}
+
+.locker-intro p:last-child {
+  margin: 0.75rem 0 0;
+}
+
+/* ---------- Forms ---------- */
+.form {
+  display: grid;
+  gap: 14px;
+}
+
+.form h2 {
+  font-size: 1.6rem;
+}
+
+.form label {
+  display: grid;
+  gap: 6px;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-weight: 700;
+}
+
+.form .hint {
+  margin: -6px 0 0;
+  font-size: 0.8rem;
+}
+
+/* ---------- Signed in ---------- */
+.locker-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.locker-head h1 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+}
+
+.locker-head p {
+  margin: 0.4rem 0 0;
+}
+
+.orders {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.orders th {
+  padding: 8px 12px;
+  border-bottom: 1px solid #e3dfe6;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-align: left;
+}
+
+.orders td {
+  padding: 12px;
+  border-bottom: 1px solid #f1e6ee;
+  vertical-align: top;
+}
+
+.orders tbody tr:nth-child(even) {
+  background: #fff4fa;
+}
+
+.orders .order-number {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.orders .order-items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+}
+
+.orders .col-total {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.status {
+  display: inline-block;
+  padding: 2px 10px;
+  border: 2px solid var(--pill-green);
+  border-radius: 999px;
+  background: #f1fbd9;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 760px) {
+  .locker-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .orders .col-items {
+    display: none; /* the item list hides; order #, date, status and total stay */
+  }
+}
