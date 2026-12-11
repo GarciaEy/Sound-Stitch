@@ -9,6 +9,7 @@ import "./member.css";
 import "./shop.css";
 import "./bag.css";
 import "./locker.css";
+import "./story.css";
 import { BagProvider } from "./bag/BagContext";
 
 createRoot(document.getElementById("root")).render(

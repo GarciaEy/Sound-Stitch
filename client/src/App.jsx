@@ -10,6 +10,7 @@ import ProductPage from "./pages/ProductPage";
 import OrderConfirmedPage from "./pages/OrderConfirmedPage";
 import BagPage from "./pages/BagPage";
 import LockerPage from "./pages/LockerPage";
+import OurStoryPage from "./pages/OurStoryPage";
 
 function ComingSoon({ title }) {
   return (
@@ -44,11 +45,11 @@ export default function App() {
             element={<Navigate to="/club/neveah" replace />}
           />
           <Route path="/club/:slug" element={<MemberPage />} />
-          <Route path="/our-story" element={<ComingSoon title="our story" />} />
+          <Route path="/our-story" element={<OurStoryPage />} />
           <Route path="/bag" element={<BagPage />} />
           <Route path="/order-confirmed" element={<OrderConfirmedPage />} />
           <Route path="/locker" element={<LockerPage />} />
-          <Route path="/help" element={<ComingSoon title="help" />} />
+
           <Route
             path="*"
             element={<ComingSoon title="404: file not found" />}

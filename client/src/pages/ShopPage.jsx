@@ -134,7 +134,6 @@ export default function ShopPage() {
                 </div>
               </li>
             </ol>
-            <Link to="/help#faq">» read the full FAQ</Link>
           </div>
         </Window>
       </div>
